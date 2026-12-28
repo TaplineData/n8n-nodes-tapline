@@ -123,7 +123,7 @@
 		]
 	},
 	"ChatGPT": {
-		"aliases": ["ChatGPT"],
+		"aliases": ["ChatGPT", "ChatGPT Answers", "AI Answers"],
 		"operations": [
 			{
 				"path": "/v1/chatgpt/answer",
@@ -155,7 +155,7 @@
 		]
 	},
 	"Expedia": {
-		"aliases": ["Expedia", "Hotel Search", "Flight Search"],
+		"aliases": ["Expedia", "Hotel Search", "Flight Search", "Flight Prices", "Hotel Prices"],
 		"operations": [
 			{
 				"path": "/v1/expedia/locations",
@@ -301,7 +301,7 @@
 		]
 	},
 	"Gemini": {
-		"aliases": ["Gemini Search"],
+		"aliases": ["Gemini Search", "Gemini Answers"],
 		"operations": [
 			{
 				"path": "/v1/gemini/answer",
@@ -383,7 +383,7 @@
 		]
 	},
 	"Google News": {
-		"aliases": ["Google News"],
+		"aliases": ["Google News", "News API"],
 		"operations": [
 			{
 				"path": "/v1/google-news/search",
@@ -443,7 +443,7 @@
 		]
 	},
 	"Indeed": {
-		"aliases": ["Indeed", "Indeed Jobs", "Job Search"],
+		"aliases": ["Indeed", "Indeed Jobs", "Job Search", "Job Listings"],
 		"operations": [
 			{
 				"path": "/v1/indeed/jobs/search",
@@ -1116,7 +1116,7 @@
 		]
 	},
 	"Zillow": {
-		"aliases": ["Zillow", "Zillow Scraper", "Zillow Listings", "Real Estate"],
+		"aliases": ["Zillow", "Zillow Scraper", "Zillow Listings", "Real Estate", "Real Estate Data"],
 		"operations": [
 			{
 				"path": "/v2/zillow/search",

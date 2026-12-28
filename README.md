@@ -2,7 +2,19 @@
 
 This is an n8n community node for [Tapline](https://tapline.sh). Tapline is one API for public web data.
 
-Use it to get public data from Instagram, TikTok, LinkedIn, YouTube, X, Google Maps, Airbnb, Zillow, web search and more. You need one Tapline API key. You do not need an account on the other sites.
+It has 25 data sources. Use it to get:
+
+- **Web search:** Bing, Brave Search, DuckDuckGo
+- **News and trends:** Google News, Google Trends
+- **AI answers with sources:** ChatGPT, Gemini
+- **Places and leads:** Google Maps
+- **Jobs and companies:** Indeed, LinkedIn
+- **Homes and travel:** Zillow, Airbnb, Expedia
+- **Ads:** Facebook Ad Library, LinkedIn ads
+- **Shops and apps:** Shopify stores, Facebook Marketplace, Google Play
+- **Social, video and music:** YouTube, Instagram, TikTok, X, Facebook, Threads, Pinterest, Spotify
+
+You need one Tapline API key. You do not need an account on the other sites.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Example workflows](#example-workflows) · [Compatibility](#compatibility) · [Resources](#resources)
 
