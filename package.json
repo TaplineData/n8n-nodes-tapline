@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-tapline",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Tapline. Get web search results, news, jobs, homes, travel, ads and AI answers (ChatGPT, Gemini), plus public data from Google Maps, YouTube, LinkedIn, Instagram and TikTok.",
 	"license": "MIT",
 	"homepage": "https://tapline.sh",
