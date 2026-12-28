@@ -1,0 +1,71 @@
+{
+	"name": "n8n-nodes-tapline",
+	"version": "0.1.0",
+	"description": "n8n community node for Tapline: public data from Instagram, TikTok, LinkedIn, YouTube, X, Google Maps, Airbnb, Zillow and web search",
+	"license": "MIT",
+	"homepage": "https://tapline.sh",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"tapline",
+		"web-data",
+		"web-scraping",
+		"instagram",
+		"tiktok",
+		"linkedin",
+		"youtube",
+		"twitter",
+		"google-maps",
+		"airbnb",
+		"zillow",
+		"facebook-ads-library",
+		"web-search"
+	],
+	"author": {
+		"name": "Tapline",
+		"email": "hello@tapline.sh",
+		"url": "https://tapline.sh"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/TaplineData/n8n-nodes-tapline.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"generate": "node scripts/generate-operations.mjs",
+		"test": "npm run build && node --test \"test/*.test.mjs\"",
+		"postgenerate": "n8n-node lint --fix"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/TaplineApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Tapline/Tapline.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"bugs": {
+		"url": "https://github.com/TaplineData/n8n-nodes-tapline/issues"
+	}
+}

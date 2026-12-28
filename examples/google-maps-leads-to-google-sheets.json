@@ -1,0 +1,212 @@
+{
+  "name": "Find Google Maps leads with emails and save them to Google Sheets",
+  "nodes": [
+    {
+      "id": "note",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -300
+      ],
+      "parameters": {
+        "width": 720,
+        "height": 240,
+        "content": "## Google Maps leads to Google Sheets\n1. Add your Tapline API key in **Find places**.\n2. Write your search in **Settings**.\n3. Add your Google account and your sheet URL in **Add rows to Google Sheets**.\n\nEach place becomes one row. **Limit** in **Find places** sets how many places you get."
+      }
+    },
+    {
+      "id": "start",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "search",
+              "name": "search",
+              "value": "dentists in Austin, Texas",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "tapline",
+      "name": "Find places",
+      "type": "n8n-nodes-tapline.tapline",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "googleMaps",
+        "operation": "searchPlacesWithContacts",
+        "query": "={{ $json.search }}",
+        "returnAll": false,
+        "limit": 20,
+        "simplify": true,
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "columns",
+      "name": "Choose columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "emails",
+              "name": "emails",
+              "value": "={{ $json.contacts_emails.join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "name": "phone",
+              "value": "={{ $json.phone_international }}",
+              "type": "string"
+            },
+            {
+              "id": "website",
+              "name": "website",
+              "value": "={{ $json.website_url }}",
+              "type": "string"
+            },
+            {
+              "id": "address",
+              "name": "address",
+              "value": "={{ $json.address }}",
+              "type": "string"
+            },
+            {
+              "id": "rating",
+              "name": "rating",
+              "value": "={{ $json.rating }}",
+              "type": "string"
+            },
+            {
+              "id": "reviews",
+              "name": "reviews",
+              "value": "={{ $json.review_count }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "sheet",
+      "name": "Add rows to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Find places",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find places": {
+      "main": [
+        [
+          {
+            "node": "Choose columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose columns": {
+      "main": [
+        [
+          {
+            "node": "Add rows to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

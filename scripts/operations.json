@@ -1,0 +1,1216 @@
+{
+	"Account": {
+		"aliases": ["Scraper", "SERP", "Web Data", "Social Media Scraper", "Lead Generation"],
+		"operations": [
+			{
+				"path": "/v1/account/credits",
+				"name": "Get Credit Balance"
+			}
+		]
+	},
+	"Airbnb": {
+		"aliases": ["Airbnb", "Airbnb Scraper", "Airbnb Listings", "Airbnb Prices"],
+		"operations": [
+			{
+				"path": "/v1/airbnb/search",
+				"name": "Search Listings",
+				"records": "listings",
+				"visible": ["query", "check_in", "check_out"]
+			},
+			{
+				"path": "/v1/airbnb/details",
+				"name": "Get Listing"
+			},
+			{
+				"path": "/v1/airbnb/price",
+				"name": "Get Listing Price"
+			},
+			{
+				"path": "/v1/airbnb/calendar",
+				"name": "Get Availability Calendar",
+				"records": "months"
+			},
+			{
+				"path": "/v1/airbnb/reviews",
+				"name": "Get Listing Reviews",
+				"records": "reviews"
+			},
+			{
+				"path": "/v1/airbnb/locations",
+				"name": "Search Locations",
+				"records": "suggestions"
+			}
+		]
+	},
+	"Bing": {
+		"aliases": ["Bing Search"],
+		"operations": [
+			{
+				"path": "/v1/bing/search",
+				"name": "Search Web",
+				"records": "results"
+			},
+			{
+				"path": "/v1/bing/news",
+				"name": "Search News",
+				"records": "results"
+			},
+			{
+				"path": "/v1/bing/images",
+				"name": "Search Images",
+				"records": "results",
+				"simplified": [
+					"title",
+					"image_url",
+					"thumbnail_url",
+					"page_url",
+					"source_domain",
+					"width",
+					"height",
+					"format"
+				]
+			},
+			{
+				"path": "/v1/bing/copilot",
+				"name": "Get Copilot Answer",
+				"simplified": [
+					"markdown",
+					"cited_sources",
+					"search_queries",
+					"follow_up_questions",
+					"is_refused"
+				]
+			}
+		]
+	},
+	"Brave Search": {
+		"aliases": ["Web Search", "Web Scraping", "Brave Search", "News Search", "AI Search"],
+		"operations": [
+			{
+				"path": "/v1/brave-search/search",
+				"name": "Search Web",
+				"records": "results"
+			},
+			{
+				"path": "/v1/brave-search/search/with-content",
+				"name": "Search Web with Page Content",
+				"records": "results",
+				"simplified": [
+					"title",
+					"url",
+					"description",
+					"published_at",
+					"language",
+					"page_content.text"
+				]
+			},
+			{
+				"path": "/v1/brave-search/news",
+				"name": "Search News",
+				"records": "results"
+			},
+			{
+				"path": "/v1/brave-search/ai-answer",
+				"name": "Get AI Answer",
+				"simplified": [
+					"markdown",
+					"cited_sources",
+					"search_queries",
+					"follow_up_questions",
+					"is_refused"
+				]
+			}
+		]
+	},
+	"ChatGPT": {
+		"aliases": ["ChatGPT"],
+		"operations": [
+			{
+				"path": "/v1/chatgpt/answer",
+				"name": "Get Answer with Sources",
+				"simplified": [
+					"markdown",
+					"cited_sources",
+					"search_queries",
+					"products",
+					"is_refused",
+					"model"
+				]
+			}
+		]
+	},
+	"DuckDuckGo": {
+		"aliases": ["DuckDuckGo"],
+		"operations": [
+			{
+				"path": "/v1/duckduckgo/search",
+				"name": "Search Web",
+				"records": "results"
+			},
+			{
+				"path": "/v1/duckduckgo/news",
+				"name": "Search News",
+				"records": "results"
+			}
+		]
+	},
+	"Expedia": {
+		"aliases": ["Expedia", "Hotel Search", "Flight Search"],
+		"operations": [
+			{
+				"path": "/v1/expedia/locations",
+				"name": "Search Locations",
+				"records": "locations"
+			},
+			{
+				"path": "/v1/expedia/hotels",
+				"name": "Search Hotels",
+				"records": "hotels"
+			},
+			{
+				"path": "/v1/expedia/hotels/{hotel_id}",
+				"name": "Get Hotel"
+			},
+			{
+				"path": "/v1/expedia/hotels/{hotel_id}/reviews",
+				"name": "Get Hotel Reviews",
+				"records": "reviews"
+			},
+			{
+				"path": "/v1/expedia/flights",
+				"name": "Search Flights",
+				"records": "flights"
+			}
+		]
+	},
+	"Facebook": {
+		"aliases": [
+			"Facebook",
+			"Facebook Scraper",
+			"Facebook Comments",
+			"Facebook Posts",
+			"Facebook Groups"
+		],
+		"operations": [
+			{
+				"path": "/v1/facebook/pages/by-url",
+				"name": "Get Page by URL"
+			},
+			{
+				"path": "/v1/facebook/pages/{profile_id}/posts",
+				"name": "Get Page Posts",
+				"records": "posts",
+				"simplified": [
+					"url",
+					"story_id",
+					"feedback_id",
+					"text",
+					"created_at",
+					"author.name",
+					"author.url",
+					"engagement.reaction_count",
+					"engagement.comment_count",
+					"engagement.share_count"
+				]
+			},
+			{
+				"path": "/v1/facebook/groups/{group_id}/posts",
+				"name": "Get Group Posts",
+				"records": "posts",
+				"simplified": [
+					"url",
+					"story_id",
+					"feedback_id",
+					"text",
+					"created_at",
+					"author.name",
+					"author.url",
+					"engagement.reaction_count",
+					"engagement.comment_count",
+					"engagement.share_count"
+				]
+			},
+			{
+				"path": "/v1/facebook/posts/{story_id}",
+				"name": "Get Post"
+			},
+			{
+				"path": "/v1/facebook/comments",
+				"name": "Get Comments",
+				"records": "comments"
+			},
+			{
+				"path": "/v1/facebook/events/search",
+				"name": "Search Events",
+				"records": "events"
+			}
+		]
+	},
+	"Facebook Ad Library": {
+		"aliases": ["Facebook Ads Library", "Meta Ads Library"],
+		"operations": [
+			{
+				"path": "/v1/facebook/ad-library/ads",
+				"name": "Search Ads",
+				"records": "ads",
+				"simplified": [
+					"url",
+					"ad_archive_id",
+					"page.name",
+					"page.page_id",
+					"text.title",
+					"text.body",
+					"creative.link_url",
+					"delivery.is_active",
+					"delivery.start_at",
+					"delivery.publisher_platforms"
+				]
+			},
+			{
+				"path": "/v1/facebook/ad-library/ads/{ad_id}",
+				"name": "Get Ad"
+			},
+			{
+				"path": "/v1/facebook/ad-library/advertisers/search",
+				"name": "Search Advertisers",
+				"records": "advertisers"
+			},
+			{
+				"path": "/v1/facebook/ad-library/advertisers/{page_id}",
+				"name": "Get Advertiser"
+			}
+		]
+	},
+	"Facebook Marketplace": {
+		"aliases": ["Facebook Marketplace"],
+		"operations": [
+			{
+				"path": "/v1/facebook/marketplace/listings",
+				"name": "Search Listings",
+				"records": "listings"
+			},
+			{
+				"path": "/v1/facebook/marketplace/listings/{listing_id}",
+				"name": "Get Listing"
+			},
+			{
+				"path": "/v1/facebook/marketplace/locations",
+				"name": "Search Locations",
+				"records": "locations"
+			}
+		]
+	},
+	"Gemini": {
+		"aliases": ["Gemini Search"],
+		"operations": [
+			{
+				"path": "/v1/gemini/answer",
+				"name": "Get Answer with Sources",
+				"simplified": ["markdown", "cited_sources", "search_queries", "products", "title"]
+			}
+		]
+	},
+	"Google Maps": {
+		"aliases": [
+			"Google Maps",
+			"Google Maps Scraper",
+			"Google Maps Reviews",
+			"Google Reviews",
+			"Google Maps Places",
+			"Google Maps Leads"
+		],
+		"operations": [
+			{
+				"path": "/v1/google-maps/search",
+				"name": "Search Places",
+				"records": "results",
+				"simplified": [
+					"name",
+					"address",
+					"phone.international",
+					"website.url",
+					"rating",
+					"review_count",
+					"categories",
+					"open_status",
+					"url",
+					"feature_id"
+				]
+			},
+			{
+				"path": "/v1/google-maps/search/contacts",
+				"name": "Search Places with Contacts",
+				"records": "results",
+				"simplified": [
+					"name",
+					"address",
+					"phone.international",
+					"website.url",
+					"contacts.emails",
+					"contacts.phones",
+					"contacts.social_profiles",
+					"rating",
+					"review_count",
+					"feature_id"
+				]
+			},
+			{
+				"path": "/v1/google-maps/places/{feature_id}",
+				"name": "Get Place",
+				"simplified": [
+					"name",
+					"address",
+					"phone.international",
+					"website.url",
+					"rating",
+					"review_count",
+					"categories",
+					"open_status",
+					"url",
+					"feature_id"
+				]
+			},
+			{
+				"path": "/v1/google-maps/places/{feature_id}/reviews",
+				"name": "Get Place Reviews",
+				"records": "reviews"
+			},
+			{
+				"path": "/v1/google-maps/places/{feature_id}/photos",
+				"name": "Get Place Photos",
+				"records": "photos"
+			}
+		]
+	},
+	"Google News": {
+		"aliases": ["Google News"],
+		"operations": [
+			{
+				"path": "/v1/google-news/search",
+				"name": "Search Articles",
+				"records": "articles"
+			},
+			{
+				"path": "/v1/google-news/headlines",
+				"name": "Get Top Headlines",
+				"records": "articles"
+			}
+		]
+	},
+	"Google Play": {
+		"aliases": ["Google Play Reviews"],
+		"operations": [
+			{
+				"path": "/v1/playstore/search",
+				"name": "Search Apps",
+				"records": "apps"
+			},
+			{
+				"path": "/v1/playstore/app",
+				"name": "Get App"
+			},
+			{
+				"path": "/v1/playstore/app/reviews",
+				"name": "Get App Reviews",
+				"records": "reviews"
+			}
+		]
+	},
+	"Google Trends": {
+		"aliases": ["Google Trends"],
+		"operations": [
+			{
+				"path": "/v1/google-trends/interest-over-time",
+				"name": "Get Interest over Time",
+				"records": "series"
+			},
+			{
+				"path": "/v1/google-trends/interest-by-region",
+				"name": "Get Interest by Region",
+				"records": "regions"
+			},
+			{
+				"path": "/v1/google-trends/related-queries",
+				"name": "Get Related Queries",
+				"simplified": ["title", "top", "rising", "geo", "timeframe"]
+			},
+			{
+				"path": "/v1/google-trends/trending-now",
+				"name": "Get Trending Searches",
+				"records": "trends",
+				"visible": ["geo"]
+			}
+		]
+	},
+	"Indeed": {
+		"aliases": ["Indeed", "Indeed Jobs", "Job Search"],
+		"operations": [
+			{
+				"path": "/v1/indeed/jobs/search",
+				"name": "Search Jobs",
+				"records": "results",
+				"visible": ["location"],
+				"simplified": [
+					"job.title",
+					"job.key",
+					"job.indeed_url",
+					"job.company.name",
+					"job.location.city",
+					"job.detailed_salary",
+					"job.description",
+					"job.published_at",
+					"snippet"
+				]
+			},
+			{
+				"path": "/v1/indeed/jobs/{job_key}",
+				"name": "Get Job"
+			},
+			{
+				"path": "/v1/indeed/companies/search",
+				"name": "Search Companies",
+				"records": "companies"
+			},
+			{
+				"path": "/v1/indeed/salaries",
+				"name": "Get Salaries"
+			}
+		]
+	},
+	"Instagram": {
+		"aliases": [
+			"Instagram",
+			"Instagram Scraper",
+			"Instagram Profile",
+			"Instagram Posts",
+			"Instagram Comments",
+			"Instagram Reels"
+		],
+		"operations": [
+			{
+				"path": "/v1/instagram/profile",
+				"name": "Get Profile",
+				"simplified": [
+					"profile.handle",
+					"profile.name",
+					"profile.biography",
+					"profile.external_url",
+					"profile.follower_count",
+					"profile.following_count",
+					"profile.post_count",
+					"profile.is_verified",
+					"profile.category",
+					"profile.id"
+				]
+			},
+			{
+				"path": "/v1/instagram/user/posts",
+				"name": "Get User Posts",
+				"records": "posts",
+				"simplified": [
+					"url",
+					"id",
+					"caption.text",
+					"taken_at",
+					"author.handle",
+					"metrics.like_count",
+					"metrics.comment_count",
+					"metrics.play_count",
+					"type",
+					"media"
+				]
+			},
+			{
+				"path": "/v1/instagram/user/reels",
+				"name": "Get User Reels",
+				"records": "posts",
+				"simplified": [
+					"url",
+					"id",
+					"caption.text",
+					"taken_at",
+					"author.handle",
+					"metrics.like_count",
+					"metrics.comment_count",
+					"metrics.play_count",
+					"type",
+					"media"
+				]
+			},
+			{
+				"path": "/v1/instagram/post",
+				"name": "Get Post",
+				"simplified": [
+					"post.url",
+					"post.id",
+					"post.caption.text",
+					"post.taken_at",
+					"post.author.handle",
+					"post.metrics.like_count",
+					"post.metrics.comment_count",
+					"post.metrics.play_count",
+					"post.type",
+					"post.media"
+				]
+			},
+			{
+				"path": "/v1/instagram/post/comments",
+				"name": "Get Post Comments",
+				"records": "comments"
+			},
+			{
+				"path": "/v1/instagram/search/users",
+				"name": "Search Users",
+				"records": "users"
+			},
+			{
+				"path": "/v1/instagram/search/posts",
+				"name": "Search Posts",
+				"records": "posts"
+			}
+		]
+	},
+	"LinkedIn": {
+		"aliases": [
+			"LinkedIn",
+			"LinkedIn Scraper",
+			"LinkedIn Profile",
+			"LinkedIn Company",
+			"LinkedIn Jobs",
+			"LinkedIn Posts",
+			"LinkedIn People Search",
+			"LinkedIn Employees"
+		],
+		"operations": [
+			{
+				"path": "/v1/linkedin/profile",
+				"name": "Get Profile",
+				"simplified": [
+					"name",
+					"url",
+					"headline",
+					"location",
+					"about",
+					"followers",
+					"connections",
+					"experience",
+					"education",
+					"skills"
+				]
+			},
+			{
+				"path": "/v1/linkedin/company",
+				"name": "Get Company",
+				"simplified": [
+					"name",
+					"url",
+					"description",
+					"website",
+					"industry",
+					"size",
+					"founded",
+					"headquarters",
+					"employeeCount",
+					"followers"
+				]
+			},
+			{
+				"path": "/v1/linkedin/company/posts",
+				"name": "Get Company Posts",
+				"records": "posts"
+			},
+			{
+				"path": "/v1/linkedin/company/employees",
+				"name": "Get Company Employees",
+				"records": "people",
+				"visible": ["url", "company"]
+			},
+			{
+				"path": "/v1/linkedin/post",
+				"name": "Get Post",
+				"simplified": [
+					"url",
+					"activityUrn",
+					"author.name",
+					"author.url",
+					"headline",
+					"description",
+					"datePublished",
+					"likeCount",
+					"commentCount",
+					"hashtags"
+				]
+			},
+			{
+				"path": "/v1/linkedin/posts/search",
+				"name": "Search Posts",
+				"records": "posts"
+			},
+			{
+				"path": "/v1/linkedin/people/search",
+				"name": "Search People",
+				"records": "people"
+			},
+			{
+				"path": "/v1/linkedin/jobs/search",
+				"name": "Search Jobs",
+				"records": "jobs",
+				"visible": ["keywords", "location"]
+			},
+			{
+				"path": "/v1/linkedin/job",
+				"name": "Get Job",
+				"simplified": [
+					"title",
+					"url",
+					"company.name",
+					"location",
+					"postedAt",
+					"applicants",
+					"salary",
+					"description",
+					"seniorityLevel",
+					"employmentType"
+				]
+			},
+			{
+				"path": "/v1/linkedin/ads/search",
+				"name": "Search Ads",
+				"records": "ads"
+			}
+		]
+	},
+	"Pinterest": {
+		"aliases": ["Pinterest"],
+		"operations": [
+			{
+				"path": "/v2/pinterest/search",
+				"name": "Search Pins",
+				"records": "pins"
+			},
+			{
+				"path": "/v2/pinterest/pin",
+				"name": "Get Pin"
+			},
+			{
+				"path": "/v2/pinterest/board",
+				"name": "Get Board Pins",
+				"records": "pins"
+			},
+			{
+				"path": "/v2/pinterest/user/boards",
+				"name": "Get User Boards",
+				"records": "boards"
+			}
+		]
+	},
+	"Shopify": {
+		"aliases": ["Shopify Scraper", "Shopify Products"],
+		"operations": [
+			{
+				"path": "/v1/shopify/products",
+				"name": "Get Store Products",
+				"records": "products"
+			},
+			{
+				"path": "/v1/shopify/product",
+				"name": "Get Product",
+				"simplified": [
+					"product.title",
+					"product.url",
+					"product.id",
+					"product.handle",
+					"product.description",
+					"product.vendor",
+					"product.productType",
+					"product.availableForSale",
+					"product.priceRange",
+					"product.variants"
+				]
+			},
+			{
+				"path": "/v1/shopify/search",
+				"name": "Search Store Products",
+				"records": "products"
+			}
+		]
+	},
+	"Spotify": {
+		"aliases": ["Spotify"],
+		"operations": [
+			{
+				"path": "/v1/spotify/search",
+				"name": "Search Catalog",
+				"records": "top_results"
+			},
+			{
+				"path": "/v1/spotify/artist",
+				"name": "Get Artist",
+				"simplified": [
+					"name",
+					"url",
+					"id",
+					"biography",
+					"followers",
+					"monthly_listeners",
+					"world_rank",
+					"popularity",
+					"top_cities",
+					"top_tracks"
+				]
+			},
+			{
+				"path": "/v1/spotify/track",
+				"name": "Get Track"
+			},
+			{
+				"path": "/v1/spotify/playlist",
+				"name": "Get Playlist Tracks",
+				"records": "tracks"
+			}
+		]
+	},
+	"Threads": {
+		"aliases": ["Threads"],
+		"operations": [
+			{
+				"path": "/v1/threads/search",
+				"name": "Search Posts",
+				"records": "posts",
+				"simplified": [
+					"canonical_url",
+					"id",
+					"text",
+					"taken_at",
+					"user.username",
+					"user.full_name",
+					"like_count",
+					"direct_reply_count",
+					"repost_count",
+					"quote_count"
+				]
+			},
+			{
+				"path": "/v1/threads/profile",
+				"name": "Get Profile"
+			},
+			{
+				"path": "/v1/threads/user/posts",
+				"name": "Get User Posts",
+				"records": "threads"
+			},
+			{
+				"path": "/v1/threads/post",
+				"name": "Get Post",
+				"simplified": [
+					"post.canonical_url",
+					"post.id",
+					"post.text",
+					"post.taken_at",
+					"post.user.username",
+					"post.user.full_name",
+					"post.like_count",
+					"post.direct_reply_count",
+					"post.repost_count",
+					"post.quote_count"
+				]
+			},
+			{
+				"path": "/v1/threads/post/replies",
+				"name": "Get Post Replies",
+				"records": "threads"
+			}
+		]
+	},
+	"TikTok": {
+		"aliases": [
+			"TikTok",
+			"TikTok Scraper",
+			"TikTok Transcript",
+			"TikTok Comments",
+			"TikTok Profile",
+			"TikTok Videos",
+			"TikTok Hashtag"
+		],
+		"operations": [
+			{
+				"path": "/v1/tiktok/profile",
+				"name": "Get Profile",
+				"simplified": [
+					"user.unique_id",
+					"user.nickname",
+					"user.signature",
+					"user.profile_url",
+					"user.follower_count",
+					"user.following_count",
+					"user.total_favorited",
+					"user.aweme_count",
+					"user.is_verified",
+					"user.uid"
+				]
+			},
+			{
+				"path": "/v1/tiktok/profile/videos",
+				"name": "Get Profile Videos",
+				"records": "videos",
+				"simplified": [
+					"url",
+					"aweme_id",
+					"description",
+					"create_time_utc",
+					"author.unique_id",
+					"author.nickname",
+					"statistics.play_count",
+					"statistics.digg_count",
+					"statistics.comment_count",
+					"statistics.share_count"
+				]
+			},
+			{
+				"path": "/v1/tiktok/video",
+				"name": "Get Video",
+				"simplified": [
+					"video.url",
+					"video.aweme_id",
+					"video.description",
+					"video.create_time_utc",
+					"video.author.unique_id",
+					"video.author.nickname",
+					"video.statistics.play_count",
+					"video.statistics.digg_count",
+					"video.statistics.comment_count",
+					"video.statistics.share_count"
+				]
+			},
+			{
+				"path": "/v1/tiktok/video/transcript",
+				"name": "Get Video Transcript"
+			},
+			{
+				"path": "/v1/tiktok/video/comments",
+				"name": "Get Video Comments",
+				"records": "comments"
+			},
+			{
+				"path": "/v1/tiktok/user/followers",
+				"name": "Get User Followers",
+				"records": "followers",
+				"simplified": [
+					"unique_id",
+					"nickname",
+					"signature",
+					"profile_url",
+					"follower_count",
+					"following_count",
+					"total_favorited",
+					"aweme_count",
+					"is_verified",
+					"uid"
+				]
+			},
+			{
+				"path": "/v1/tiktok/search/hashtag",
+				"name": "Get Hashtag Videos",
+				"records": "videos",
+				"simplified": [
+					"url",
+					"aweme_id",
+					"description",
+					"create_time_utc",
+					"author.unique_id",
+					"author.nickname",
+					"statistics.play_count",
+					"statistics.digg_count",
+					"statistics.comment_count",
+					"statistics.share_count"
+				]
+			},
+			{
+				"path": "/v1/tiktok/search/users",
+				"name": "Search Users",
+				"records": "users",
+				"simplified": [
+					"unique_id",
+					"nickname",
+					"signature",
+					"profile_url",
+					"follower_count",
+					"following_count",
+					"total_favorited",
+					"aweme_count",
+					"is_verified",
+					"uid"
+				]
+			},
+			{
+				"path": "/v1/tiktok/get-trending-feed",
+				"name": "Get Trending Videos",
+				"records": "videos",
+				"simplified": [
+					"url",
+					"aweme_id",
+					"description",
+					"create_time_utc",
+					"author.unique_id",
+					"author.nickname",
+					"statistics.play_count",
+					"statistics.digg_count",
+					"statistics.comment_count",
+					"statistics.share_count"
+				]
+			}
+		]
+	},
+	"X (Twitter)": {
+		"aliases": ["Twitter", "Twitter Scraper", "Tweets", "Twitter Posts"],
+		"operations": [
+			{
+				"path": "/v1/twitter/profile",
+				"name": "Get Profile"
+			},
+			{
+				"path": "/v1/twitter/user-tweets",
+				"name": "Get User Tweets",
+				"records": "tweets",
+				"simplified": [
+					"url",
+					"id",
+					"text",
+					"created_at",
+					"author.handle",
+					"author.name",
+					"favorite_count",
+					"reply_count",
+					"retweet_count",
+					"view_count"
+				]
+			},
+			{
+				"path": "/v1/twitter/tweet",
+				"name": "Get Tweet",
+				"simplified": [
+					"url",
+					"id",
+					"text",
+					"created_at",
+					"author.handle",
+					"author.name",
+					"favorite_count",
+					"reply_count",
+					"retweet_count",
+					"view_count"
+				]
+			},
+			{
+				"path": "/v1/twitter/community/tweets",
+				"name": "Get Community Tweets",
+				"records": "tweets",
+				"simplified": [
+					"url",
+					"id",
+					"text",
+					"created_at",
+					"author.handle",
+					"author.name",
+					"favorite_count",
+					"reply_count",
+					"retweet_count",
+					"view_count"
+				]
+			},
+			{
+				"path": "/v1/twitter/trending",
+				"name": "Get Trending Tweets",
+				"records": "tweets",
+				"simplified": [
+					"url",
+					"id",
+					"text",
+					"created_at",
+					"author.handle",
+					"author.name",
+					"favorite_count",
+					"reply_count",
+					"retweet_count",
+					"view_count"
+				]
+			}
+		]
+	},
+	"YouTube": {
+		"aliases": [
+			"YouTube",
+			"YouTube Scraper",
+			"YouTube Transcript",
+			"YouTube Comments",
+			"YouTube Videos",
+			"YouTube Channel",
+			"YouTube Search",
+			"Video Transcript"
+		],
+		"operations": [
+			{
+				"path": "/v1/youtube/search",
+				"name": "Search Videos",
+				"records": "results"
+			},
+			{
+				"path": "/v1/youtube/videos/{video_id}/metadata",
+				"name": "Get Video",
+				"simplified": [
+					"title",
+					"webpage_url",
+					"video_id",
+					"description",
+					"channel",
+					"channel_id",
+					"upload_date",
+					"duration",
+					"view_count",
+					"like_count"
+				]
+			},
+			{
+				"path": "/v1/youtube/videos/{video_id}/subtitles",
+				"name": "Get Video Transcript",
+				"simplified": [
+					"transcript",
+					"language",
+					"is_auto_generated",
+					"metadata.title",
+					"metadata.video_id",
+					"metadata.channel",
+					"metadata.duration"
+				]
+			},
+			{
+				"path": "/v1/youtube/videos/{video_id}/comments",
+				"name": "Get Video Comments",
+				"records": "threads",
+				"simplified": [
+					"comment.comment_id",
+					"comment.text",
+					"comment.author",
+					"comment.author_url",
+					"comment.like_count",
+					"comment.reply_count",
+					"comment.published_at",
+					"comment.published_time_text",
+					"comment.is_pinned"
+				]
+			},
+			{
+				"path": "/v1/youtube/channels/{channel_id}",
+				"name": "Get Channel"
+			},
+			{
+				"path": "/v1/youtube/channels/{channel_id}/videos",
+				"name": "Get Channel Videos",
+				"records": "videos"
+			},
+			{
+				"path": "/v1/youtube/playlist/{playlist_id}",
+				"name": "Get Playlist Videos",
+				"records": "entries"
+			}
+		]
+	},
+	"Zillow": {
+		"aliases": ["Zillow", "Zillow Scraper", "Zillow Listings", "Real Estate"],
+		"operations": [
+			{
+				"path": "/v2/zillow/search",
+				"name": "Search Homes",
+				"records": "items",
+				"simplified": [
+					"zpid",
+					"hdp_url",
+					"address.display",
+					"price",
+					"home_status",
+					"home_type",
+					"bedrooms",
+					"bathrooms",
+					"living_area_sqft",
+					"zestimate"
+				],
+				"visible": ["location"]
+			},
+			{
+				"path": "/v2/zillow/properties/{zpid}",
+				"name": "Get Property",
+				"simplified": [
+					"zpid",
+					"hdp_url",
+					"address.display",
+					"price",
+					"home_status",
+					"home_type",
+					"bedrooms",
+					"bathrooms",
+					"living_area_sqft",
+					"zestimate"
+				]
+			},
+			{
+				"path": "/v2/zillow/properties/by-address",
+				"name": "Get Property by Address",
+				"simplified": [
+					"zpid",
+					"hdp_url",
+					"address.display",
+					"price",
+					"home_status",
+					"home_type",
+					"bedrooms",
+					"bathrooms",
+					"living_area_sqft",
+					"zestimate"
+				]
+			},
+			{
+				"path": "/v2/zillow/properties/by-url",
+				"name": "Get Property by URL",
+				"simplified": [
+					"zpid",
+					"hdp_url",
+					"address.display",
+					"price",
+					"home_status",
+					"home_type",
+					"bedrooms",
+					"bathrooms",
+					"living_area_sqft",
+					"zestimate"
+				]
+			},
+			{
+				"path": "/v2/zillow/properties/{zpid}/history",
+				"name": "Get Zestimate History"
+			},
+			{
+				"path": "/v2/zillow/properties/{zpid}/comparables",
+				"name": "Get Comparable Homes",
+				"records": "items",
+				"simplified": [
+					"zpid",
+					"hdp_url",
+					"address.display",
+					"price",
+					"home_status",
+					"home_type",
+					"bedrooms",
+					"bathrooms",
+					"living_area_sqft",
+					"zestimate"
+				]
+			},
+			{
+				"path": "/v2/zillow/agents",
+				"name": "Search Agents",
+				"records": "items",
+				"visible": ["location"]
+			}
+		]
+	}
+}
