@@ -6,7 +6,7 @@ import type { TaplineEndpoint, TaplinePaging } from './types';
 type SendRequest = (request: TaplineRequest) => Promise<IDataObject>;
 
 export async function fetchRecords(
-	endpoint: TaplineEndpoint & { records: string },
+	endpoint: TaplineEndpoint & { records: string | string[] },
 	firstRequest: TaplineRequest,
 	limit: number,
 	sendRequest: SendRequest,
@@ -23,7 +23,7 @@ export async function fetchRecords(
 			pageParameters[pageSize.parameter] = Math.min(pageSize.maximum, limit - records.length);
 		}
 		const response = await sendRequest(addParameters(firstRequest, pageParameters));
-		records.push(...((response[endpoint.records] as IDataObject[] | null) ?? []));
+		records.push(...findFilledList(response, [endpoint.records].flat()));
 
 		page = paging && findNextPage(paging, response, page);
 		if (page !== undefined && visitedPages.has(String(page))) break;
@@ -31,6 +31,11 @@ export async function fetchRecords(
 	} while (page !== undefined && records.length < limit);
 
 	return records.slice(0, limit);
+}
+
+function findFilledList(response: IDataObject, fields: string[]): IDataObject[] {
+	const lists = fields.map((field) => (response[field] as IDataObject[] | null) ?? []);
+	return lists.find(({ length }) => length > 0) ?? [];
 }
 
 function addParameters(request: TaplineRequest, parameters: IDataObject): TaplineRequest {

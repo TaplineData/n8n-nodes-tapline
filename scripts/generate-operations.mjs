@@ -135,7 +135,7 @@ export const endpoints: Record<string, Record<string, TaplineEndpoint>> = {${all
 `;
 }
 
-function buildOperation(resource, { path, name, records, visible = [], simplified }) {
+function buildOperation(resource, { path, name, records, maxPageSize, visible = [], simplified }) {
 	const methods = spec.paths[path];
 	if (!methods) throw new Error(`${path} is not in the API spec`);
 	const [method, route] = Object.entries(methods)[0];
@@ -149,10 +149,13 @@ function buildOperation(resource, { path, name, records, visible = [], simplifie
 	const inputs = parameters.filter(
 		(parameter) => parameter.name !== paging?.parameter && parameter !== pageSize,
 	);
-	const recordSchema = records ? resolveSchema(response.properties?.[records]) : undefined;
-	if (records && !recordSchema?.items) throw new Error(`${path} has no "${records}" list`);
-	const outputSchema = recordSchema ? resolveSchema(recordSchema.items) : response;
-	const unknownField = simplified?.find((field) => !hasPath(outputSchema, field));
+	const recordSchemas = [records ?? []].flat().map((field) => {
+		const schema = resolveSchema(response.properties?.[field]);
+		if (!schema?.items) throw new Error(`${path} has no "${field}" list`);
+		return schema;
+	});
+	const outputSchema = records ? resolveSchema(recordSchemas[0].items) : response;
+	const unknownField = (simplified || []).find((field) => !hasPath(outputSchema, field));
 	if (unknownField) throw new Error(`${path} has no "${unknownField}" field`);
 	const simplifiedFields = simplified ?? pickSimplifiedFields(outputSchema);
 	const show = { resource: [resource.value], operation: [value] };
@@ -195,7 +198,7 @@ function buildOperation(resource, { path, name, records, visible = [], simplifie
 			...(records && { records }),
 			...(paging && { paging }),
 			...(pageSize && {
-				pageSize: { parameter: pageSize.name, maximum: pageSize.schema.maximum },
+				pageSize: { parameter: pageSize.name, maximum: maxPageSize ?? pageSize.schema.maximum },
 			}),
 			...(simplifiedFields && { simplifiedFields }),
 		},

@@ -225,3 +225,28 @@ test('the package has no runtime dependencies', () => {
 	const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 	assert.equal(manifest.dependencies, undefined);
 });
+
+test('returns every kind of spotify result with its own fields', async () => {
+	const playlist = { entity_type: 'playlist', playlist: { name: 'Jazz Classics' }, track: null };
+	const search = async (response) => {
+		const parameters = [
+			{
+				resource: 'spotify',
+				operation: 'searchCatalog',
+				query: 'jazz',
+				returnAll: true,
+				simplify: true,
+			},
+		];
+		const context = buildContext({ parameters, respond: () => response });
+		const items = await runNode(context);
+		assert.equal(context.requests[0].qs.limit, 50);
+		return items.map(({ json }) => json);
+	};
+	assert.deepEqual(await search({ top_results: [playlist], tracks: [{ name: 'So What' }] }), [
+		playlist,
+	]);
+	assert.deepEqual(await search({ top_results: null, genres: [{ name: 'Jazz' }] }), [
+		{ name: 'Jazz' },
+	]);
+});

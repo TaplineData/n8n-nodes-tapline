@@ -741,7 +741,21 @@
 			{
 				"path": "/v1/spotify/search",
 				"name": "Search Catalog",
-				"records": "top_results"
+				"records": [
+					"top_results",
+					"tracks",
+					"artists",
+					"albums",
+					"playlists",
+					"podcasts",
+					"episodes",
+					"audiobooks",
+					"users",
+					"genres",
+					"authors"
+				],
+				"maxPageSize": 50,
+				"simplified": false
 			},
 			{
 				"path": "/v1/spotify/artist",

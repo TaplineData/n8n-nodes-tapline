@@ -14,7 +14,7 @@ export interface TaplineEndpoint {
 	method: IHttpRequestMethods;
 	path: string;
 	parameters: Record<string, TaplineParameter>;
-	records?: string;
+	records?: string | string[];
 	paging?: TaplinePaging;
 	pageSize?: { parameter: string; maximum: number };
 	simplifiedFields?: string[];
