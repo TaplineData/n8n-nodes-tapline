@@ -12,6 +12,7 @@ import {
 } from 'n8n-workflow';
 import { buildRequest, type TaplineRequest } from './buildRequest';
 import { ANY_ENDPOINT, anyEndpointProperties } from './anyEndpoint';
+import { authenticationProperties } from './authentication';
 import { fetchRecords } from './fetchRecords';
 import { endpoints, resourceOptions, resourceProperties } from './resources';
 import { sendTaplineRequest } from './sendTaplineRequest';
@@ -23,7 +24,8 @@ export class Tapline implements INodeType {
 		name: 'tapline',
 		icon: { light: 'file:tapline.svg', dark: 'file:tapline.dark.svg' },
 		group: ['input'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
 			'Get public web data with one API key: Instagram, LinkedIn, TikTok and YouTube profiles and posts, Google Maps places, web search, news, jobs, homes, travel, ads and AI answers',
@@ -33,8 +35,20 @@ export class Tapline implements INodeType {
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
-		credentials: [{ name: 'taplineApi', required: true }],
+		credentials: [
+			{
+				name: 'taplineOAuth2Api',
+				required: true,
+				displayOptions: { show: { authentication: ['oAuth2'] } },
+			},
+			{
+				name: 'taplineApi',
+				required: true,
+				displayOptions: { show: { authentication: ['apiKey'] } },
+			},
+		],
 		properties: [
+			...authenticationProperties,
 			{
 				displayName: 'Resource',
 				name: 'resource',

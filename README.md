@@ -14,7 +14,7 @@ It has 25 data sources. Use it to get:
 - **Shops and apps:** Shopify stores, Facebook Marketplace, Google Play
 - **Social, video and music:** YouTube, Instagram, TikTok, X, Facebook, Threads, Pinterest, Spotify
 
-You need one Tapline API key. You do not need an account on the other sites.
+You need one Tapline account. You do not need an account on the other sites.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Usage](#usage) · [Example workflows](#example-workflows) · [Compatibility](#compatibility) · [Resources](#resources)
 
@@ -24,11 +24,12 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Credentials
 
-1. [Sign up for Tapline](https://tapline.sh/sign-up). A free account includes 100 credits and needs no card.
-2. Create an API key in the [dashboard](https://tapline.sh/dashboard?tab=api-keys).
-3. In n8n, create a **Tapline API** credential and paste the key.
+**Sign in (recommended):** choose **Connect to Tapline** in the node, then sign in or [sign up](https://tapline.sh/sign-up). A free account includes 100 credits and needs no card. n8n renews the sign-in for you.
 
-n8n tests the key when you save it.
+**API key:** choose **setup manually**, then:
+
+1. Create an API key in the [dashboard](https://tapline.sh/dashboard?tab=api-keys).
+2. Paste the key in a **Tapline API** credential. n8n tests the key when you save it.
 
 ## Operations
 

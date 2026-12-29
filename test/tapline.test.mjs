@@ -24,7 +24,12 @@ function buildContext({ parameters, respond, continueOnFail = false }) {
 		continueOnFail: () => continueOnFail,
 		getNodeParameter: (path, index, fallback) => {
 			const value =
-				path.split('.').reduce((parent, key) => parent?.[key], parameters[index]) ?? fallback;
+				path
+					.split('.')
+					.reduce((parent, key) => parent?.[key], {
+						authentication: 'apiKey',
+						...parameters[index],
+					}) ?? fallback;
 			if (value === undefined) throw new Error(`Could not get parameter "${path}"`);
 			return value;
 		},
@@ -249,5 +254,32 @@ test('returns every kind of spotify result with its own fields', async () => {
 	]);
 	assert.deepEqual(await search({ top_results: null, genres: [{ name: 'Jazz' }] }), [
 		{ name: 'Jazz' },
+	]);
+});
+
+test('sends the request with the credential the user chose', async () => {
+	const parameters = ['oAuth2', 'apiKey'].map((authentication) => ({
+		resource: 'account',
+		operation: 'getCreditBalance',
+		authentication,
+	}));
+	const context = buildContext({ parameters, respond: async () => ({}) });
+
+	await runNode(context);
+
+	assert.deepEqual(
+		context.requests.map(({ credential }) => credential),
+		['taplineOAuth2Api', 'taplineApi'],
+	);
+});
+
+test('workflows saved before sign-in keep using the API key', () => {
+	const defaults = properties
+		.filter(({ name }) => name === 'authentication')
+		.map(({ default: value, displayOptions }) => [displayOptions.show['@version'][0], value]);
+
+	assert.deepEqual(defaults, [
+		[1, 'apiKey'],
+		[{ _cnd: { gte: 1.1 } }, 'oAuth2'],
 	]);
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Sign in with your Tapline account instead of copying an API key. API keys still work, and saved workflows keep using theirs.
+
 ## 0.1.2
 
 - The credential screen links to sign-up and to your API key.
