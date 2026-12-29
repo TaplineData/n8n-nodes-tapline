@@ -217,7 +217,8 @@ test('search aliases name only what the node offers', () => {
 		'generation',
 	];
 	const words = codex.alias.flatMap((alias) => alias.toLowerCase().split(' '));
-	const unknown = words.filter((word) => !general.includes(word) && !text.includes(word));
+	const isOffered = (word) => text.includes(word) || text.includes(word.replace(/s$/, ''));
+	const unknown = words.filter((word) => !general.includes(word) && !isOffered(word));
 	assert.deepEqual(unknown, []);
 });
 

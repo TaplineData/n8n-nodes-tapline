@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-tapline",
-	"version": "0.1.1",
-	"description": "n8n community node for Tapline. Get web search results, news, jobs, homes, travel, ads and AI answers (ChatGPT, Gemini), plus public data from Google Maps, YouTube, LinkedIn, Instagram and TikTok.",
+	"version": "0.1.2",
+	"description": "Get public web data with one API key: Instagram, LinkedIn, TikTok and YouTube profiles and posts, Google Maps places, web search, news, jobs, homes, travel, ads and AI answers. n8n community node for Tapline.",
 	"license": "MIT",
 	"homepage": "https://tapline.sh",
 	"keywords": [
@@ -10,6 +10,10 @@
 		"tapline",
 		"web-data",
 		"web-scraping",
+		"scraper",
+		"serp-api",
+		"lead-generation",
+		"social-media",
 		"web-search",
 		"news",
 		"jobs",
@@ -27,9 +31,17 @@
 		"expedia",
 		"youtube",
 		"linkedin",
+		"linkedin-scraper",
 		"instagram",
+		"instagram-scraper",
 		"tiktok",
-		"twitter"
+		"twitter",
+		"facebook",
+		"pinterest",
+		"threads",
+		"spotify",
+		"shopify",
+		"google-trends"
 	],
 	"author": {
 		"name": "Tapline",

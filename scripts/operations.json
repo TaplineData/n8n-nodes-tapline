@@ -1,6 +1,19 @@
 {
 	"Account": {
-		"aliases": ["Scraper", "SERP", "Web Data", "Social Media Scraper", "Lead Generation"],
+		"aliases": [
+			"Scraper",
+			"Web Scraper",
+			"Web Scraping API",
+			"SERP",
+			"SERP API",
+			"Web Data",
+			"Social Media Scraper",
+			"Social Media Data",
+			"Social Media Profiles",
+			"Lead Generation",
+			"Lead Scraper",
+			"Leads"
+		],
 		"operations": [
 			{
 				"path": "/v1/account/credits",
@@ -9,7 +22,7 @@
 		]
 	},
 	"Airbnb": {
-		"aliases": ["Airbnb", "Airbnb Scraper", "Airbnb Listings", "Airbnb Prices"],
+		"aliases": ["Airbnb", "Airbnb Scraper", "Airbnb Listings", "Airbnb Prices", "Airbnb Reviews"],
 		"operations": [
 			{
 				"path": "/v1/airbnb/search",
@@ -43,7 +56,7 @@
 		]
 	},
 	"Bing": {
-		"aliases": ["Bing Search"],
+		"aliases": ["Bing Search", "Bing Images", "Image Search"],
 		"operations": [
 			{
 				"path": "/v1/bing/search",
@@ -84,7 +97,16 @@
 		]
 	},
 	"Brave Search": {
-		"aliases": ["Web Search", "Web Scraping", "Brave Search", "News Search", "AI Search"],
+		"aliases": [
+			"Web Search",
+			"Web Search API",
+			"Search the Web",
+			"Search Results",
+			"Web Scraping",
+			"Brave Search",
+			"News Search",
+			"AI Search"
+		],
 		"operations": [
 			{
 				"path": "/v1/brave-search/search",
@@ -123,7 +145,7 @@
 		]
 	},
 	"ChatGPT": {
-		"aliases": ["ChatGPT", "ChatGPT Answers", "AI Answers"],
+		"aliases": ["ChatGPT", "ChatGPT Search", "ChatGPT Answers", "AI Answers"],
 		"operations": [
 			{
 				"path": "/v1/chatgpt/answer",
@@ -140,7 +162,7 @@
 		]
 	},
 	"DuckDuckGo": {
-		"aliases": ["DuckDuckGo"],
+		"aliases": ["DuckDuckGo", "DuckDuckGo Search"],
 		"operations": [
 			{
 				"path": "/v1/duckduckgo/search",
@@ -155,7 +177,16 @@
 		]
 	},
 	"Expedia": {
-		"aliases": ["Expedia", "Hotel Search", "Flight Search", "Flight Prices", "Hotel Prices"],
+		"aliases": [
+			"Expedia",
+			"Hotel Search",
+			"Hotels",
+			"Hotel Reviews",
+			"Flight Search",
+			"Flights",
+			"Flight Prices",
+			"Hotel Prices"
+		],
 		"operations": [
 			{
 				"path": "/v1/expedia/locations",
@@ -189,7 +220,9 @@
 			"Facebook Scraper",
 			"Facebook Comments",
 			"Facebook Posts",
-			"Facebook Groups"
+			"Facebook Pages",
+			"Facebook Groups",
+			"Facebook Events"
 		],
 		"operations": [
 			{
@@ -247,7 +280,12 @@
 		]
 	},
 	"Facebook Ad Library": {
-		"aliases": ["Facebook Ads Library", "Meta Ads Library"],
+		"aliases": [
+			"Facebook Ads Library",
+			"Facebook Ad Library",
+			"Meta Ads Library",
+			"Meta Ad Library"
+		],
 		"operations": [
 			{
 				"path": "/v1/facebook/ad-library/ads",
@@ -282,7 +320,7 @@
 		]
 	},
 	"Facebook Marketplace": {
-		"aliases": ["Facebook Marketplace"],
+		"aliases": ["Facebook Marketplace", "Facebook Marketplace Listings"],
 		"operations": [
 			{
 				"path": "/v1/facebook/marketplace/listings",
@@ -314,10 +352,13 @@
 		"aliases": [
 			"Google Maps",
 			"Google Maps Scraper",
+			"Google Maps Search",
 			"Google Maps Reviews",
 			"Google Reviews",
+			"Google Places",
 			"Google Maps Places",
-			"Google Maps Leads"
+			"Google Maps Leads",
+			"Google Maps Photos"
 		],
 		"operations": [
 			{
@@ -383,7 +424,7 @@
 		]
 	},
 	"Google News": {
-		"aliases": ["Google News", "News API"],
+		"aliases": ["Google News", "Google News Search", "News API", "News Articles"],
 		"operations": [
 			{
 				"path": "/v1/google-news/search",
@@ -398,7 +439,7 @@
 		]
 	},
 	"Google Play": {
-		"aliases": ["Google Play Reviews"],
+		"aliases": ["Google Play", "Google Play Reviews", "Google Play Apps", "App Reviews"],
 		"operations": [
 			{
 				"path": "/v1/playstore/search",
@@ -417,7 +458,7 @@
 		]
 	},
 	"Google Trends": {
-		"aliases": ["Google Trends"],
+		"aliases": ["Google Trends", "Trending Searches"],
 		"operations": [
 			{
 				"path": "/v1/google-trends/interest-over-time",
@@ -443,7 +484,15 @@
 		]
 	},
 	"Indeed": {
-		"aliases": ["Indeed", "Indeed Jobs", "Job Search", "Job Listings"],
+		"aliases": [
+			"Indeed",
+			"Indeed Scraper",
+			"Indeed Jobs",
+			"Job Search",
+			"Jobs",
+			"Job Listings",
+			"Salaries"
+		],
 		"operations": [
 			{
 				"path": "/v1/indeed/jobs/search",
@@ -482,6 +531,8 @@
 			"Instagram",
 			"Instagram Scraper",
 			"Instagram Profile",
+			"Instagram Profiles",
+			"Instagram Users",
 			"Instagram Posts",
 			"Instagram Comments",
 			"Instagram Reels"
@@ -575,11 +626,14 @@
 			"LinkedIn",
 			"LinkedIn Scraper",
 			"LinkedIn Profile",
+			"LinkedIn Profiles",
 			"LinkedIn Company",
+			"LinkedIn Companies",
 			"LinkedIn Jobs",
 			"LinkedIn Posts",
 			"LinkedIn People Search",
-			"LinkedIn Employees"
+			"LinkedIn Employees",
+			"LinkedIn Ads"
 		],
 		"operations": [
 			{
@@ -681,7 +735,13 @@
 		]
 	},
 	"Pinterest": {
-		"aliases": ["Pinterest"],
+		"aliases": [
+			"Pinterest",
+			"Pinterest Scraper",
+			"Pinterest Search",
+			"Pinterest Pins",
+			"Pinterest Boards"
+		],
 		"operations": [
 			{
 				"path": "/v2/pinterest/search",
@@ -705,7 +765,7 @@
 		]
 	},
 	"Shopify": {
-		"aliases": ["Shopify Scraper", "Shopify Products"],
+		"aliases": ["Shopify Scraper", "Shopify Products", "Shopify Stores"],
 		"operations": [
 			{
 				"path": "/v1/shopify/products",
@@ -736,7 +796,13 @@
 		]
 	},
 	"Spotify": {
-		"aliases": ["Spotify"],
+		"aliases": [
+			"Spotify",
+			"Spotify Search",
+			"Spotify Playlists",
+			"Spotify Artists",
+			"Spotify Tracks"
+		],
 		"operations": [
 			{
 				"path": "/v1/spotify/search",
@@ -785,7 +851,7 @@
 		]
 	},
 	"Threads": {
-		"aliases": ["Threads"],
+		"aliases": ["Threads", "Threads Profiles", "Threads Posts", "Threads Search"],
 		"operations": [
 			{
 				"path": "/v1/threads/search",
@@ -841,10 +907,16 @@
 			"TikTok",
 			"TikTok Scraper",
 			"TikTok Transcript",
+			"TikTok Transcripts",
 			"TikTok Comments",
 			"TikTok Profile",
+			"TikTok Profiles",
+			"TikTok Users",
+			"TikTok Followers",
 			"TikTok Videos",
-			"TikTok Hashtag"
+			"TikTok Hashtag",
+			"TikTok Hashtags",
+			"TikTok Trending"
 		],
 		"operations": [
 			{
@@ -976,7 +1048,16 @@
 		]
 	},
 	"X (Twitter)": {
-		"aliases": ["Twitter", "Twitter Scraper", "Tweets", "Twitter Posts"],
+		"aliases": [
+			"Twitter",
+			"Twitter Scraper",
+			"Twitter Profile",
+			"Twitter Profiles",
+			"Tweets",
+			"Twitter Posts",
+			"X Profiles",
+			"X Posts"
+		],
 		"operations": [
 			{
 				"path": "/v1/twitter/profile",
@@ -1056,11 +1137,15 @@
 			"YouTube",
 			"YouTube Scraper",
 			"YouTube Transcript",
+			"YouTube Transcripts",
 			"YouTube Comments",
 			"YouTube Videos",
 			"YouTube Channel",
+			"YouTube Channels",
+			"YouTube Playlists",
 			"YouTube Search",
-			"Video Transcript"
+			"Video Transcript",
+			"Video Transcripts"
 		],
 		"operations": [
 			{
@@ -1130,7 +1215,17 @@
 		]
 	},
 	"Zillow": {
-		"aliases": ["Zillow", "Zillow Scraper", "Zillow Listings", "Real Estate", "Real Estate Data"],
+		"aliases": [
+			"Zillow",
+			"Zillow Scraper",
+			"Zillow Listings",
+			"Zillow Homes",
+			"Real Estate",
+			"Real Estate Listings",
+			"Real Estate Agents",
+			"Real Estate Data",
+			"Homes"
+		],
 		"operations": [
 			{
 				"path": "/v2/zillow/search",

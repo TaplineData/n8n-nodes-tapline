@@ -26,7 +26,7 @@ export class Tapline implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Get web search results, news, jobs, homes, travel, ads and AI answers (ChatGPT, Gemini), plus public data from Google Maps, YouTube, LinkedIn, Instagram and TikTok',
+			'Get public web data with one API key: Instagram, LinkedIn, TikTok and YouTube profiles and posts, Google Maps places, web search, news, jobs, homes, travel, ads and AI answers',
 		defaults: {
 			name: 'Tapline',
 		},

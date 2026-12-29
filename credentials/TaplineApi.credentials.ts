@@ -19,13 +19,20 @@ export class TaplineApi implements ICredentialType {
 
 	properties: INodeProperties[] = [
 		{
+			displayName:
+				'No key yet? <a href="https://tapline.sh/sign-up?utm_source=n8n&utm_medium=node" target="_blank">Sign up free ↗</a> (100 credits, no card), then <a href="https://tapline.sh/dashboard?tab=api-keys" target="_blank">copy your key here ↗</a>.',
+			name: 'signUpNotice',
+			type: 'notice',
+			default: '',
+		},
+		{
 			displayName: 'API Key',
 			name: 'apiKey',
 			type: 'string',
 			typeOptions: { password: true },
 			required: true,
 			default: '',
-			description: 'Get a key at <a href="https://tapline.sh">tapline.sh</a>',
+			description: 'One key works for every site in this node',
 		},
 	];
 
